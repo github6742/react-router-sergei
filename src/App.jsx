@@ -1,10 +1,23 @@
-import React from "react";
+import { NavBar } from "./routes/components/NavBar";
+import { Routes, Route } from "react-router-dom";
+import { HomeScreen } from "./routes/HomeScreen";
+import { AboutScreen } from "./routes/AboutScreen";
+import { ContactScreen } from "./routes/ContactScreen";
+import { Navigate } from "react-router-dom";
 
 export const App = () => {
   return (
     <>
-      <h1>Aplicacion de Enrutamiento</h1>
-      <hr />
+      <NavBar />
+      <Routes>
+        <Route path="/" element={<HomeScreen></HomeScreen>}></Route>
+        <Route path="/about" element={<AboutScreen></AboutScreen>}></Route>
+        <Route
+          path="/contact"
+          element={<ContactScreen></ContactScreen>}
+        ></Route>
+        <Route path="/*" element={<Navigate to="/" />}></Route>
+      </Routes>
     </>
   );
 };
